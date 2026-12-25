@@ -1792,13 +1792,13 @@ L({
   build(S){
     const dial=S.add('none',.5,.55,.62,{z:1,draw:(c,o)=>{
       circ(c,0,0,1); fillSt(c,'#1b2130',.05);
-      c.beginPath(); c.moveTo(0,0); c.arc(0,0,.85,-1.0,-0.35); c.closePath();
+      c.beginPath(); c.moveTo(0,0); c.arc(0,0,.85,-1.15,-0.2); c.closePath();
       c.fillStyle='rgba(6,214,160,.85)'; c.fill();
       c.strokeStyle='#ffd166'; c.lineWidth=.06;
       const a=o.ang||0; c.beginPath(); c.moveTo(0,0); c.lineTo(Math.cos(a)*.9,Math.sin(a)*.9); c.stroke();
       circ(c,0,0,.08); fillSt(c,'#ffd166',.03);
     }});
-    let a=0, dir=1, speed=1.05;
+    let a=0, dir=1, speed=1.7;
     this.tick=(dt,s)=>{
       a+=dir*dt*speed;
       if(a>PI*.9){ a=PI*.9; dir=-1; }
@@ -1807,8 +1807,8 @@ L({
     };
     dial.tap=(o,s)=>{
       const ang=o.ang||0;
-      if(ang>=-1.06&&ang<=-0.28){ s.win('Timing. The oldest trick there is.'); }
-      else { s.toast(ang<-1.06?'Too early.':'Too late.',V.W/2,V.H*.3); buzz(); }
+      if(ang>=-1.18&&ang<=-0.17){ s.win('Timing. The oldest trick there is.'); }
+      else { s.toast(ang<-1.18?'Too early.':'Too late.',V.W/2,V.H*.3); buzz(); }
     };
   }
 });
