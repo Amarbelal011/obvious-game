@@ -191,12 +191,13 @@ class Scene{
   }
   shake(ob){ ob.sh=.45; }
   win(sub){
+    if(this!==scene) return;
     if(this.solved) return; this.solved=true; this.winAt=this.t;
     chime(); this.spark(V.W/2,V.H/2,26);
     save.solved[curIdx]=1;
     save.unlocked=Math.max(save.unlocked||1, Math.min(curIdx+2, LEVELS.length));
     persist();
-    setTimeout(()=>showWin(sub), 420);
+    setTimeout(()=>{ if(scene===this) showWin(sub); }, 420);
   }
   tick(dt){
     this.t+=dt;
@@ -426,6 +427,9 @@ nextBtn.addEventListener('click',()=>{
 
 /* ---------- level lifecycle ---------- */
 function startLevel(i){
+  // tear down anything the previous level left behind
+  const stale=document.getElementById('typebox'); if(stale) stale.remove();
+  document.querySelectorAll('#toasts .toast').forEach(t=>t.remove());
   curIdx=clamp(i,0,LEVELS.length-1);
   const L=LEVELS[curIdx];
   hintN=0; hintBox.classList.remove('on'); winEl.classList.remove('on');
